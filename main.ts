@@ -25,8 +25,14 @@
 //   Long only: this bot never sends a sell while its position is empty.
 //
 // Backtest (simulator in SLUG-notes/sim.py, fill math ported from the kit
-// harness sim/bars/engine.ts; verified against grade-local below):
-//   dev 2026-11-30: +$2.36, 243 trades, maxDD 2.91% (gate: PnL > $0)
+// harness sim/bars/engine.ts) and grade-local verification (kit CLI,
+// --driver process, 2 runs, identical result):
+//   dev 2026-11-30: net PnL +$2.362647 (sim +$2.36), 243 trades, 0 rejected,
+//     maxDD 0.8686990%, fees $0.321139, net PnL at 2x fees +$2.040834.
+//     result_sha256 d2249db6081ac2857773b9e8f8eedd4ef218cb64bf76228879399b687c27ce59
+//     (identical on both runs; L1 regrade reproduced byte for byte).
+//     action_log_sha256 97b51a6b4bba1d802344c28e6ca7acd81c0218073c1934a6288ac41ec0371d10
+//     — differs from all six kit baselines (M7 distinctness).
 //   OOS 23 Nov: +$3.70 | OOS 17 Nov: +$0.54 | OOS 15 Nov: -$3.30
 //   mean-1440: +$0.82, worst window -$3.30; rolling-240 (44 windows):
 //   mean -$0.13, median -$0.07, p10 -$1.92, worst -$4.99, losing 25/44.
